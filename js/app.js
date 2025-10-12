@@ -5,14 +5,26 @@ $(document).ready(function () {
       dataType: "json",
       success: function (peliculas) {
         let html = "";
+        //Fecha actual
+        const hoy = new Date();
         peliculas.forEach(function (peli) {
+
+          //Convertir fecha de estreno a objeto Date
+          const fechaEstreno = new Date(peli.estreno);
+          //Calcula la diferencia en días
+          const diferenciaMiliSegundos = hoy - fechaEstreno;
+          const diferenciaDias = diferenciaMiliSegundos / (1000 *60*60*24);
+          //Precio a mostrar
+          const precio = diferenciaDias <= 30 ? peli.precios.estreno : peli.precios.normal;
+          
           html += `
             <div class="col-md-4">
               <div class="card h-100 shadow">
                 <img src="img/${peli.imagen}" class="card-img-top" alt="${peli.titulo}">
                 <div class="card-body">
                   <h5 class="card-title">${peli.titulo}</h5>
-                  <p class="card-text">${peli.genero}</p>
+                  <p class="card-text">${peli.generos.join(", ")}</p>
+                  <p class="card.text">Precio:$${precio.toFixed(2)}</p>
                   <a href="pages/detalle.html?id=${peli.id}" class="btn btn-primary">Ver más</a>
                 </div>
               </div>
