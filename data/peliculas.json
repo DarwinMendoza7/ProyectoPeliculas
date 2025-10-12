@@ -2,9 +2,9 @@
   {
     "id": 1,
     "titulo": "Dune",
-    "generos": ["Aventura"],
+    "generos": ["Ciencia Ficción","Aventura", "Drama", "Acción"],
     "imagen": "dune.jpg",
-    "sinopsis": "Un joven emprende una misión para salvar su mundo.",
+    "sinopsis": "En un futuro lejano, Paul Atreides, heredero de la noble Casa Atrides, debe viajar al peligroso planeta desértico Arrakis, hogar de la especia más valiosa del universo. Al enfrentarse a traiciones, guerras y un destino profetizado, Paul descubre su verdadero poder. Dune es una epopeya de Ciencia ficción sobre poder, misticismo y la lucha por el control del recurso más codiciado del cosmos.",
     "trailer": "https://www.youtube.com/embed/mSY_NbSmaUI",
     "estreno": "2021-10-22",
     "precios":{
@@ -17,9 +17,9 @@
     "titulo": "50 primeras citas",
     "generos": ["Comedia", "Romance"],
     "imagen": "50-primeras-citas.jpg",
-    "sinopsis": "Henry se enamora de Lucy, una mujer con pérdida de memoria a corto plazo.",
+    "sinopsis": "Henry, un biólogo marino en Hawái, se enamora de Lucy, una mujer encantadora que sufre pérdida de memoria a corto plazo. Cada día, ella olvida todo lo que vivió, obligando a Henry a conquistarla una y otra vez. Lo que empieza como un reto romántico se convierte en una historia entrañable sobre amor verdadero, paciencia y la voluntad de no rendirse jamás.",
     "trailer": "https://www.youtube.com/embed/17KJk3ErIx0",
-    "estreno": "2004,02,13",
+    "estreno": "2004-02-13",
     "precios":{
       "estreno": 6.00,
       "normal": 3.00
@@ -27,15 +27,95 @@
   },
   {
     "id": 3,
-    "titulo": "Batman Caballero de la Noche",
-    "generos": ["Acción", "Crimen"],
+    "titulo": "Batman: El Caballero de la Noche",
+    "generos": ["Acción", "Crimen", "Drama", "Thriller"],
     "imagen": "batman-caballero-de-la-noche.webp",
-    "sinopsis": "La película comienza con el violento robo de uno de los bancos de la mafia por una banda de payasos.",
+    "sinopsis": "Batman enfrenta su prueba más difícil cuando el Joker, un criminal caótico y despiadado, desata el caos en Gotham. Mientras el Caballero Oscuro lucha por mantener el orden, debe decidir hasta dónde está dispuesto a llegar para detener a su enemigo sin perder su propia humanidad. Un thriller oscuro y complejo que redefine el género de superhéroes con profundidad moral y tensión intensa.",
     "trailer": "https://www.youtube.com/embed/dzQtWkpc2-c",
     "estreno": "2008,07,18",
     "precios":{
       "estreno": 8.00,
       "normal": 5.00
     }
+  },
+  {
+    "id": 4,
+    "titulo": "Harry Potter y las Reliquias de la Muerte 2",
+    "generos": ["Fantasía", "Aventura"],
+    "imagen": "Harry-Potter-y-las-Reliquias-de-la-Muerte-2.jpg",
+    "sinopsis": "Después de una peligrosa búsqueda para encontrar y destruir las Reliquias de la Muerte, Harry, Ron y Hermione se enfrentan al Voldemort y a sus seguidores en la batalla final por el destino del mundo mágico. La valentía, la amistad y el sacrificio serán claves en este emocionante cierre de la saga que ha fascinado a millones. ",
+    "trailer": "https://www.youtube.com/embed/-kDonIIXuqo?si=vuDyi7X6eyacLBaY",
+    "estreno": "2011-07-15",
+    "precios":{
+      "estreno": 9.00,
+      "normal": 5.00
+    }
+  },
+  {
+    "id": 5,
+    "titulo": "Avengers: Endgame",
+    "generos": ["Acción", "Ciencia Ficción", "Aventura"],
+    "imagen": "Avengers-Endgame.webp",
+    "sinopsis": "Tras el devastador chasquido de Thanos que eliminó a la mitad del universo, los Vengadores restantes, sumidos en la desesperación, se reúnen para idear un plan audaz que les permita revertir la tragedia. Viajando a través del tiempo y enfrentando viejos desafíos, los héroes deben sacrificarlo todo para restaurar el equilibrio del universo y enfrentar al Titán loco en una batalla final épica y emocional.",
+    "trailer": "https://www.youtube.com/embed/TcMBFSGVi1c?si=D1Va35_R98LQuJpC",
+    "estreno": "2019-04-26",
+    "precios":{
+      "estreno": 9.00,
+      "normal":5.00
+    }
+  },
+  {
+    "id": 6,
+    "titulo": "Oppenheimer",
+    "generos": ["Biografía","Drama","Historia"],
+    "imagen":"Oppenheimer.jpg",
+    "sinopsis": "Dirigida por Christopher Nolan, Oppenheimer narra la historia del físico L. Robert Oppenheimer, líder del Proyecto Manhattan. La película explora su genialidad, dilemas éticos y la profunda culpa que lo persigue tras desarrollar la bomba atómica. En medio de la Segunda Guerra Mundial, su invención cambió el curso de la historia y lo convirtió en una figura trágica marcada por sus decisiones.",
+    "trailer": "https://www.youtube.com/embed/gMPEbJQun68?si=rm5Tv9py4CnD0_rS",
+    "estreno": "2023-07-21",
+    "precios":{
+      "estreno": 8.50,
+      "normal": 4.50
+    }
+  },
+  {
+    "id": 7,
+    "titulo": "Forrest Gump",
+    "generos": ["Drama", "Romance"],
+    "imagen": "Forrest-Gump.jpg",
+    "sinopsis": "Forrest Gump, un hombre con un coeficiente intelectual bajo pero con un corazón inmenso, se convierte en testigo y protagonista involuntario de momentos clave en la historia de Estados Unidos. A través de su vida, conocemos su amor eterno por Jenny, sus aventuras en la guerra de Vietnam y su éxito inesperado. Una historia emotiva sobre inocencia, destino y la belleza de lo simple.",
+    "trailer": "https://www.youtube.com/embed/Cyh1LpxnaxI?si=B49Ije6aKvEBidqk",
+    "estreno": "1994-07-06",
+    "precios":{
+      "estreno": 7.00,
+      "normal": 3.50
+    }
+
+  },
+  {
+    "id": 8,
+    "titulo": "Rocky 4",
+    "generos": ["Drama", "Deportes", "Acción"],
+    "imagen": "rocky-4.webp",
+    "sinopsis": "Después de que Apollo Creed muere en un combate contra el terrible boxeador soviético Ivan Drago, Rocky Balboa decide vengar a su amigo enfrentando a Drago en una pelea sin precedentes en Moscú. Con la Guerra Fría como telón de fondo, Rocky entrena en condiciones extremas y se convierte en símbolo de lucha, unidad y redención, enfrentando no solo a su rival, sino a todo un sistema.",
+    "trailer": "https://www.youtube.com/embed/4qjV0bB2V0Q?si=5ZP1rLjprY_ZPf5_",
+    "estreno": "1985-11-27",
+    "precios": {
+      "estreno": 6.50,
+      "normal": 3.00
+    }
+  },
+  {
+    "id": 9,
+    "titulo": "Avatar 3: Fuego y Cenizas",
+    "generos": ["Ciencia Ficción", "Aventura", "Acción", "Drama"],
+    "imagen": "avatar-3.jpg",
+    "sinopsis": "Tras los eventos de Avatar: El camino del Agua, Jake Sully, Neytiri y sus hijos siguen lidiando con las secuelas del duelo familiar por la muerte de Neteyam. Su viaje los lleva a Pandora, adentrándose en territorios volcánicos desconocidos donde habita el clan de los Mangkwan o Pueblo de la Ceniza, liderado por la implacable Varang. Este grupo rechazó la guía de Eywa después de que un fuego destructivo arrasara su hogar, lo que los ha llenado de resentimiento y los ha empujado a actuar con una violencia pragmática que desafía la moral Na´vi tradicional. Cuando la familia Sully se vea amenazada, necesitarán unir fuerzas con otros clans, defenderse de alianzas inesperadas con antiguos enemigos, y enfrentar decisiones difíciles en un conflicto que pondrá en juego su identidad, sus valores y el destino mismo de Pandora.",
+    "trailer": "https://www.youtube.com/embed/yUykc63elIU?si=7eD-tTCeY8XMeFdC",
+    "estreno": "2025-12-19",
+    "precios": {
+      "estreno": 10.00,
+      "normal": 6.00
+    }
   }
+
 ]
