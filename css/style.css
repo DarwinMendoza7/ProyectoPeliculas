@@ -2,8 +2,21 @@ body {
     background-color: #f8f9fa;
   }
   
-  .card img {
-    height: 250px;
-    object-fit: cover;
-  }
-  
+ .card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.card .badge{
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+/* Forzar que el spinner se oculte */
+#spinner[style*="display: none"] {
+  display: none !important;
+}
+

@@ -26,8 +26,17 @@
   </header>
 
   <main class="container py-4">
-    <div class="row" id="lista-peliculas">
-      <!-- Películas cargadas dinámicamente -->
+    <!-- Spinner de carga -->
+     <div id="spinner" class="d-flex justify-content-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+     </div>
+     <!-- Contenedor donde se cargan las películas -->
+    <div id="lista-peliculas">
+      <div class="row">
+        <!-- Películas cargadas dinámicamente -->
+      </div>
     </div>
   </main>
 

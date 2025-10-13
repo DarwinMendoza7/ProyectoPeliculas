@@ -13,7 +13,7 @@
     <div class="container py-5">
       <div class="text-center mb-4">
         <h2 id="titulo" class="mb-3"></h2>
-
+        
         <!-- Componente: Alerta informativa -->
         <div class="alert alert-info" role="alert">
           ¡Disfruta del tráiler oficial y conoce más sobre esta película!
@@ -43,6 +43,8 @@
 
               <!-- Componente: Badge de género -->
               <span id="genero" class="badge bg-secondary"></span>
+              <!--Componente de badge de estado y precio-->
+              <span id="badgeEstado" class="badge"></span>
             </div>
           </div>
         </div>
@@ -70,7 +72,21 @@
               $("#poster").attr("src", "../img/" + peli.imagen);
               $("#sinopsis").text(peli.sinopsis);
               $("#trailer").attr("src", peli.trailer);
-              $("#genero").text(peli.genero);
+              $("#genero").text(peli.generos.join(", "));
+
+              //Calcular si es estreno o cartelera
+              const hoy = new Date();
+              const fechaEstreno = new Date(peli.estreno);
+              const diferenciaDias = (hoy - fechaEstreno) / (1000 * 60 * 60 *24);
+              const esEstreno = diferenciaDias <= 30;
+              const precio = esEstreno ? peli.precios.estreno : peli.precios.normal;
+              const badgeTexto = esEstreno
+              ? `Estreno - $${precio.toFixed(2)}`
+              :`En Cartelera - $${precio.toFixed(2)}`;
+              const badgeClase = esEstreno ? "bg-danger" : "bg-success";
+
+              //Crear badge dinámico y mostrar
+              $("#badgeEstado").text(badgeTexto).removeClass().addClass("badge " + badgeClase);
             } else {
               mostrarError();
             }
