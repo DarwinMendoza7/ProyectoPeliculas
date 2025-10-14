@@ -8,8 +8,39 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+    <style>
+      .stars { 
+        color: #ffc107;
+        font-size: 1.2rem;
+      }
+      .star-empty {
+        color: #e0e0e0;
+      }
+      .resena-card {
+        transition: transform 0.2s;
+      }
+      .resena-card:hover {
+        transform: translateY(-5px);
+      }
+    </style>
   </head>
   <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="../index.html">CinePlus</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="renta.html">Rentar</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
     <div class="container py-5">
       <div class="text-center mb-4">
         <h2 id="titulo" class="mb-3"></h2>
@@ -50,17 +81,64 @@
         </div>
       </div>
 
+      <!-- Selección de reseñas-->
+       <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="bi bi-star-fill"></i>Reseñas de Usuarios
+          </h4>
+        </div>
+        <div class="card-body">
+          <div id="resenas-container">
+            <!-- Las reseñas se cargarán aquí dinámicamente -->
+             <div class="text-center">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando reseñas...</span>
+              </div>
+             </div>
+          </div>
+        </div>
+       </div>
+
       <div class="text-center">
         <a href="../index.html" class="btn btn-secondary">Volver al inicio</a>
       </div>
     </div>
 
+    <footer class="bg-dark text-center text-white py-3 mt-5">
+      <small>&copy; 2024 CinePlus. Todos los derechos reservados. </small>
+    </footer>
+
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
       $(function () {
         const urlParams = new URLSearchParams(window.location.search);
         const id = urlParams.get("id");
 
+        //Función para generar estrellas
+        function generarEstrellas(calificacion){
+          let estrellas = '';
+          for(let i = 1; i <= 5; i++){
+            if(i <= calificacion){
+              estrellas += '<span class = "stars">★</span>';
+            }else{
+              estrellas += '<span class="stars star-empty">★</span>';
+            }
+          }
+          return estrellas;
+        }
+
+        //Función para formatear fecha
+        function formatearFecha(fecha){
+          const opciones = { year: 'numeric', month: 'long', day: 'numeric'};
+          return new Date(fecha).toLocaleDateString('es-Es', opciones);
+        }
+
+        //variable para guardar la fecha de estreno
+        let fechaEstrenoGlobal;
+
+        //Cargar datos de la película
         $.ajax({
           url: "../data/peliculas.json",
           method: "GET",
@@ -77,13 +155,24 @@
               //Calcular si es estreno o cartelera
               const hoy = new Date();
               const fechaEstreno = new Date(peli.estreno);
+              fechaEstrenoGlobal = fechaEstreno;
               const diferenciaDias = (hoy - fechaEstreno) / (1000 * 60 * 60 *24);
               const esEstreno = diferenciaDias <= 30;
               const precio = esEstreno ? peli.precios.estreno : peli.precios.normal;
-              const badgeTexto = esEstreno
-              ? `Estreno - $${precio.toFixed(2)}`
-              :`En Cartelera - $${precio.toFixed(2)}`;
-              const badgeClase = esEstreno ? "bg-danger" : "bg-success";
+              
+              //Determinar el texto y la clase del badge
+              let badgeTexto, badgeClase;
+              if(diferenciaDias < 0){
+                //Película no estrenada aún
+                badgeTexto = `Próximo Estreno - ${formatearFecha(peli.estreno)} - $${precio.toFixed(2)}`;
+                badgeClase = "bg-warning";
+              }else if (esEstreno){
+                badgeTexto = `Estreno - $${precio.toFixed(2)}`;
+                badgeClase = "bg-danger";
+              }else {
+                badgeTexto = `En Cartelera - $${precio.toFixed(2)}`;
+                badgeClase = "bg-success";
+              }
 
               //Crear badge dinámico y mostrar
               $("#badgeEstado").text(badgeTexto).removeClass().addClass("badge " + badgeClase);
@@ -96,14 +185,77 @@
           },
         });
 
+        //Cargar reseñas
+        $.ajax({
+          url: "../data/reseñas.json",
+          method: "GET",
+          dataType: "json",
+          success: function (todasResenas){
+            const resenasFilm = todasResenas.filter((r) => r.peliculaId == id);
+
+            if(resenasFilm.length > 0){
+              let htmlResenas = '';
+
+              resenasFilm.forEach(function (resena) {
+                htmlResenas += `
+                  <div class="card resena-card mb-3 shadow-sm">
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                          <h6 class="card-subtitle mb-1"><strong>${resena.autor}</strong></h6>
+                          <small class="text-muted">${formatearFecha(resena.fecha)}</small>
+                        </div>
+                        <div class="text-end">
+                          ${generarEstrellas(resena.calificacion)}
+                          <br>
+                          <small class="text-muted">${resena.calificacion}/5</small>
+                        </div>
+                      </div>
+                      <p class="card-text mt-2">${resena.comentario}</p>
+                    </div>
+                  </div>
+                `;
+              });
+
+              $("#resenas-container").html(htmlResenas);
+            }else{
+              //Verificar si la película aún no se ha estrenado
+              const hoy = new Date();
+              const noEstrenada = fechaEstrenoGlobal && fechaEstrenoGlobal > hoy;
+              if(noEstrenada){
+                $("#resenas-container").html(`
+                  <div class="alert alert-warning text-center">
+                    <h5><i class="bi bi-clock-history"></i> Próximamente</h5>
+                    <p class="mb-0">Esta película aún no se ha estrenado. Las reseñas estarán disponibles después del ${formatearFecha(fechaEstrenoGlobal)}.</p>
+                    <small class="text-muted">¡Mantente atento para ser uno de los primeros en opinar!</small>
+                  </div>
+                `)
+              }else{
+                $("#resenas-container").html(`
+                  <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i> No hay reseñas disponibles para esta película aún.
+                  </div>
+                `);
+              }
+            }
+          },
+          error: function () {
+            $("#resenas-container").html(`
+              <div class="alert alert-warning text-center">
+                <i class="bi bi-exclamation-triangle"></i> No se pudieron cargar las reseñas. Intenta nuevamente más tarde.
+              </div>  
+            `);
+          },
+        });
+
         function mostrarError() {
-          $("#detalle-pelicula").html(`
-          <div class="alert alert-danger text-center" role="alert">
-            No se pudo cargar la información de la película.
-          </div>
-          <div class="text-center">
-            <a href="../index.html" class="btn btn-secondary mt-3">Volver al inicio</a>
-          </div>
+          $(".container").html(`
+            <div class="alert alert-danger text-center" role="alert">
+              No se pudo cargar la información de la película.
+            </div>
+            <div class="text-center">
+             <a href="../index.html" class="btn btn-secondary mt-3">Volver al inicio</a>
+            </div>
         `);
         }
       });

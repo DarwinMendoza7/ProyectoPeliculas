@@ -1,0 +1,226 @@
+[
+    {
+        "peliculaId": 1,
+        "autor": "Maria González",
+        "fecha": "2021-11-15",
+        "calificacion": 5,
+        "comentario":"Una obra maestra visual. Denis Villeneuve logró capturar la esencia épica del libro de Frank Herbet. La cinematografía es impresionante y la banda sonora de Hans Zimmer es simplemente perfecta. Timothée Chalamet demuestra su talento en un papel complejo y desafiante."
+    },
+    {
+        "peliculaId": 1,
+        "autor": "Carlos Mendoza",
+        "fecha": "2021-11-20",
+        "calificacion": 4,
+        "comentario":"Excelente adaptación, aunque un poco lenta en algunos momentos. Los efectos especiales son de otro nivel y la construcción del mundo de Arrakis es fascinante. Definitivamente vale la pena verla en pantalla grande."
+    },
+    {
+        "peliculaId": 1,
+        "autor": "Ana Rodríguez",
+        "fecha": "2021-12-01",
+        "calificacion": 5,
+        "comentario": "Simplemente espectacular. Cada escenario es una obra de arte. La complejidad de la historia política y religiosa está muy bien manejada. Ya quiero ver la segunda parte."
+    },
+    {
+        "peliculaId": 1,
+        "autor": "Diego Morales",
+        "fecha": "2021-11-25",
+        "calificacion": 4,
+        "comentario": "Una película ambiciosa que cumple con las espectativas. El diseño de producción es impecable y las actuaciones son sólidas. Recomendada para fans de la ciencia ficción seria."
+    },
+    {
+        "peliculaId": 2,
+        "autor": "Laura Jiménez",
+        "fecha": "2004-03-10",
+        "calificacion": 5,
+        "comentario": "Una comedia romántica encantadora y original. Drew Barrymore y Adam Sandler tienen una química increíble. Me hizo reir y llorar al mismo tiempo. Perfecta para ver en pareja."
+    },
+    {
+        "peliculaId": 2,
+        "autor": "Roberto Silva",
+        "fecha": "2004-03-15",
+        "calificacion": 3,
+        "comentario": "Muy tierna y divertida. El concepto es único y está bien ejecutado. ALgunas escenas son predecibles, pero el carisma de los actores lo compensa con creces."
+    },
+    {
+        "peliculaId":2,
+        "autor": "Patricia Vega",
+        "fecha": "2004-03-20",
+        "calificacion": 4,
+        "comentario": "Una de las mejores comedias románticas que he visto. La premisa es brillante y emotiva. Adam Sandler muestra su lado más sensible y funciona perfectamente." 
+    },
+    {
+        "peliculaId":2,
+        "autor": "Miguel Torres",
+        "fecha": "2004-04-01",
+        "calificacion": 4,
+        "comentario": "Entretenida y con corazón. La fotografía de Hawái es hermosa y la historia, aunque fantástica tiene momentos muy emotivos. Recomendable."
+    },
+    {
+        "peliculaId": 3,
+        "autor": "Fernando Ruiz",
+        "fecha": "2008-08-15",
+        "calificacion": 5,
+        "comentario": "La mejor película de superheroes jamás hecha. Heath Ledger está magistral como el Joker, una actuación que da escalofríos. Christopher Nolan revolucionó el género con este thriller oscuro y profundo."
+    },
+    {
+        "peliculaId": 3,
+        "autor": "Sofía Castro",
+        "fecha": "2008-08-20",
+        "calificacion": 5,
+        "comentario": "Una obra maestra del cine. El Joker de Heath Ledger es inolvidable, perturbador y fascinante. La película tiene profundidad filosófica y moral que la eleva por encima de otras del género."
+    },
+    {
+        "peliculaId": 3,
+        "autor": "Andrés Paredes",
+        "fecha": "2008-09-01",
+        "calificacion": 5,
+        "comentario": "Perfecta en todos los aspectos: actuación, dirección, guión, música. Heath Ledger merece todos los reconocimientos por su interpretación. Una película que trasciende el género de superheroes."
+    },
+    {
+        "peliculaId": 3,
+        "autor": "Valeria Ortiz",
+        "fecha": "2008-08-25",
+        "calificacion": 4,
+        "comentario": "Intensa y bien lograda. Aunque muy oscura, mantiene la tensión de principio a fin. Christian Bale también hace un gran trabajo como Batman."
+    },
+    {
+        "peliculaId": 4,
+        "autor": "Daniela López",
+        "fecha": "2011-07-25",
+        "calificacion": 5,
+        "comentario": "El cierre perecto para la saga. Emocionante, épico y lleno de momentos memorables. La batalla final en Hogwarts es espectacular. Una despedida digna de una historia que marcó a toda una generación."
+    },
+    {
+        "peliculaId": 4,
+        "autor": "Gabriel Flores",
+        "fecha": "2011-08-01",
+        "calificacion": 5,
+        "comentario": "Lloré del principio al fin. Ver crecer a estos personajes durante 10 años y despedirme de ellos fue muy emotivo. La película tiene todo: acción, drama, sacrificio y esperanza."
+    },
+    {
+        "peliculaId": 4,
+        "autor": "Camila Herrera",
+        "fecha": "2011-07-30",
+        "calificacion": 4,
+        "comentario": "Un final épico para una saga legendaria. Algunos momentos se sienten apresurados, pero en general es una conclusión satisfactoria. Los efectos especiales son impresionantes."
+    },
+    {
+        "peliculaId": 4,
+        "autor": "Sebastián Ramos",
+        "fecha": "2011-08-10",
+        "calificacion": 5,
+        "comentario": "La batalla más épica del cine. Todo por lo que esperamos está aquí. Snape, Molly Weasley, Neville... todos tienen sus momentos brillantes. Perfecto."
+    },
+    {
+        "peliculaId": 5,
+        "autor": "Isabela Campos",
+        "fecha": "2019-05-05",
+        "calificacion": 5,
+        "comentario": "Una experiencia cinematográfica inolvidable. 11 años de historias culminan en esta batalla épica. Momentos que te ponen la piel de gallina y lágrimas de emoción. Marvel logró lo imposible."
+    },
+    {
+        "peliculaId": 5,
+        "autor": "Mateo Salazar",
+        "fecha": "2019-05-10",
+        "calificacion": 5,
+        "comentario": "Épico de principio a fin. Las 3 horas pasan volando. Los hermanos Russo dirigieron la culminación perfecta de la saga del infinito. Cada personaje tiene su momento de brillar."
+    },
+    {
+        "peliculaId": 5,
+        "autor": "Valentina Cruz",
+        "fecha": "2019-02-15",
+        "calificacion": 5,
+        "comentario": "La mejor película de Marvel sin duda. Emotiva, épica y satisfactoria. El sacrificio de Tony Stark me destrozó. Un final digno para estos héroes."
+    },
+    {
+        "peliculaId": 5,
+        "autor": "Lucas Medina",
+        "fecha": "2019-05-20",
+        "calificacion": 4,
+        "comentario": "Muy buena, aunque el viaje en el tiempo puede resultar confuso. La batalla final es todo lo que esperábamos. Marvel cerró su saga de manera espectacular."
+    },
+    {
+        "peliculaId": 6,
+        "autor": "Martina Reyes",
+        "fecha": "2023-08-05",
+        "calificacion": 5,
+        "comentario": "Christopher Nolan vuelve a demostrar por qué es uno de los mejores directores. Cillian Murphy está brillante. Una película densa, intelectual y visualmente imopactante sobre uno de los momentos más importantes de la historia."
+    },
+    {
+        "peliculaId": 6,
+        "autor": "Santiago Vargas",
+        "fecha": "2023-08-10",
+        "calificacion": 4,
+        "comentario": "Fascinante biografía de una figura histórica compleja. La narrativa no lineal puede ser desafiante, pero la película es profunda y está magníficamente filmada. Cillian Murphy merece todos los premios."
+    },
+    {
+        "peliculaId": 6,
+        "autor": "Emma Navarro",
+        "fecha": "2023-08-15",
+        "calificacion": 5,
+        "comentario": "Una obra maestra cinematográfica. La tensión moral y ética de Oppenheimer está perfectamente capturada. La secuencia de la prueba Trinity es inolvidable. Nolan en su mejor forma."
+    },
+    {
+        "peliculaId": 6,
+        "autor": "Joaquín Palacios",
+        "fecha": "2023-08-20",
+        "calificacion": 4,
+        "comentario": "Película compleja y bien elaborada. Requiere atención, pero vale la pena. El elenco es excepcional y la dirección de Nolan es impecable como siempre."
+    },
+    {
+        "peliculaId": 7,
+        "autor": "Carolina Rojas",
+        "fecha": "1994-08-15",
+        "calificacion": 5,
+        "comentario": "Una película que toca el corazón. Tom Hanks está increíble como Forrest. Una historia sobre la vida, el amor y el destino contada de manera única y emotiva. Un clásico atemporal."
+    },
+    {
+        "peliculaId": 7,
+        "autor": "Rafael Guzmán",
+        "fecha": "1994-08-20",
+        "calificacion": 5,
+        "comentario": "Obra maestra del cine. Me hizo reir, llorar y reflexionar sobre la vida. Tom Hanks merece todos los reconocimientos por esta actuación. Una película que nunca envejece."
+    },
+    {
+        "peliculaId": 7,
+        "autor": "Lucia Sánchez",
+        "fecha": "1994-09-01",
+        "calificacion": 5,
+        "comentario": "Perfecta en todos los sentidos. La simplicidad de Forrest contrasta con la complejidad del mundo que lo rodea. Emotiva, divertida y profunda. Una joya del cine."
+    },
+    {
+        "peliculaId": 7,
+        "autor": "Pablo Ramírez",
+        "fecha": "1994-08-25",
+        "calificacion": 4,
+        "comentario": "Excelente película. Aunque a veces idealiza demasiado, la historia es conmovedora y la actuación de Hanks es memorable. La banda sonora también es excepcional."
+    },
+    {
+        "peliculaId": 8,
+        "autor": "Adriana Molina",
+        "fecha": "1985-12-15",
+        "calificacion": 4,
+        "comentario": "Puro entretenimiento ochentero. La pelea final es épica y la música es icónica. Aunque simple, la película tiene corazón y el mensaje de superación funciona perfectamente."
+    },
+    {
+        "peliculaId": 8,
+        "autor": "Javier Cortés",
+        "fecha": "1985-12-20",
+        "calificacion": 5,
+        "comentario": "La mejor de la saga de Rocky. Dolph Lundgren es intimidante como Drago. La película captura perfectamente el espíritu de la Guerra Fría. Motivadora e inspiradora."
+    },
+    {
+        "peliculaId": 8,
+        "autor": "Natalia Ríos",
+        "fecha": "1986-01-10",
+        "calificacion": 4,
+        "comentario": "Entretenida y emotiva. El montaje de entrenamiento en Siberia es memorable. Aunque predecible, la película logra emocionar. Eye of the Tiger nunca pasa de moda."
+    },
+    {
+        "peliculaId": 8,
+        "autor": "Héctor Delgado",
+        "fecha": "1985-12-25",
+        "calificacion": 3,
+        "comentario": "Divertida pero muy exagerada. La trama es bastante simple y los diálogos son básicos, pero cumple como película de acción deportiva de los 80. Nostalgica y entretenida."
+    }
+]

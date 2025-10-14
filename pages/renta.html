@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Rentar Peliculas - CinePlus</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="../css/style.css">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">CinePlus</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="renta.html">Rentar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="bg-primary text-white text-center p-4">
+            <h1>Renta de Películass</h1>
+            <p class="lead">Selecciona las películas que deseas rentar</p>
+        </header>
+
+        <main class="container py-4">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Formulario de Renta</h3>
+
+                            <form id="form-renta">
+                                <!-- Datos del cliente -->
+                                 <div class="mb-4">
+                                    <h5>Datos del cliente</h5>
+                                    <div class="mb-3">
+                                        <label for="nombre" class="form-label">Nombre Completo *</label>
+                                        <input type="text" class="form-control" id="nombre" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="telefono" class="form-label">Teléfono *</label>
+                                        <input type="tel" class="form-control" id="telefono" required>
+                                    </div>
+                                 </div>
+
+                                 <!-- Selección de Películas -->
+                                  <div class="mb-4">
+                                    <h5>Selecciona Películas *</h5>
+                                    <div id="lista-peliculas-renta" class="border rounded p-3">
+                                        <!-- Las películas se cargarán aquí dinámicamente -->
+                                    </div>
+                                  </div>
+
+                                  <!-- Días de Renta -->
+                                   <div class="mb-4">
+                                    <label for="dias" class="form-label">Días de Renta *</label>
+                                    <input type="number" class="form-control" id="dias" min="1" max="30" value="3" required>
+                                    <small class="text-muted">Precio por día: $2.50</small> 
+                                   </div>
+
+                                   <!-- Forma de Pago -->
+                                    <div class="mb-4">
+                                        <h5>Forma de Pago *</h5>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="pago" id="tarjeta" value="Tarjeta de Crédito/Débito" checked>
+                                            <label class="form-check-label" for="tarjeta">
+                                                Tarjeta de Crédito/Débito
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="pago" id="paypal" value="PayPal">
+                                            <label class="form-check-label" for="paypal">
+                                                PayPal
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="pago" id="efectivo" value="Efectivo">
+                                            <label class="form-check-label" for="efectivo">
+                                                Efectivo en tienda
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones -->
+                                     <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary btn-lg">Procesar Renta</button>
+                                        <a href="../index.html" class="btn btn-secondary">Cancelar</a>
+                                     </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal de confirmacón -->
+         <div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title" id="modalLabel">✓ Renta Confirmada</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h6 class="mb-3">Datos del Cliente:</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>Nombre:</strong> <span id="modal-nombre"></span></li>
+                            <li><strong>Email:</strong> <span id="modal-email"></span></li>
+                            <li><strong>Teléfono:</strong> <span id="modal-telefono"></span></li>
+                        </ul>
+
+                        <h6 class="mb-3 mt-4">Películas Rentadas:</h6>
+                        <ul id="modal-peliculas" class="list-group mb-3">
+                            <!-- Lista de películas se generará aquí -->
+                        </ul>
+
+                        <h6 class="mb-3">Detalles de Renta:</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>Días de renta:</strong> <span id="modal-dias"></span> días</li>
+                            <li><strong>Forma de pago:</strong> <span id="modal-pago"></span></li>
+                        </ul>
+
+                        <div class="alert alert-info mt-3">
+                            <h5 class="mb-0"><strong>Total a Pagar: $<span id="modal-total"></span></strong></h5>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary" onclick="window.location.href='../index.html'">Volver al Inicio</button>
+                    </div>
+                </div>
+            </div>
+         </div>
+
+         <footer class="bg-dark text-center text-white py-3 mt-5">
+            <small>&copy; 2024 CinePlus. Todos los derechos reservados.</small>
+         </footer>
+
+         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+         <script src="../js/renta.js"></script>
+    </body>
+</html>
