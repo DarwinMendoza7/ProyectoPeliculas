@@ -222,5 +222,34 @@
         "fecha": "1985-12-25",
         "calificacion": 3,
         "comentario": "Divertida pero muy exagerada. La trama es bastante simple y los diálogos son básicos, pero cumple como película de acción deportiva de los 80. Nostalgica y entretenida."
+    },
+    {
+        "peliculaId": 9,
+        "autor": "Angélica Bernal",
+        "fecha": "2025-10-14",
+        "calificacion": 3,
+        "comentario": "Un espectáculo visual hipnótico: las luces de neón, los efectos especiales y la ambientación futurista son lo más destacable. Sin embargo, la película flaquea cuando se trata de personajes creíbles o de generar tensión emocional real. Su premisa sobre la inteligencia artificial promete, pero la narrativa no termina de aprovecharla. Ideal para quienes disfrutan la forma antes que el fondo."
+    },
+    {
+        "peliculaId": 9,
+        "autor": "David Fear",
+        "fecha": "2025-10-11",
+        "calificacion": 2,
+        "comentario": "Tron: Ares impresiona estéticamente, con un diseño de producción brillante y una banda sonora poderosa, pero adolece de coherencia dramática. El guión se siente mecánico, lleno de clichés, y los momentos de emoción auténtica son muy escaso. Queda como un blockbuster técnicamente pulido pero sin pulso narrativo."
+    },
+    {
+        "peliculaId": 9,
+        "autor": "Juan Manuel Mazas",
+        "fecha": "2025-10-13",
+        "calificacion": 3,
+        "comentario": "Visualmente impactante y sonoramente inmersiva gracias al trabajo de Nine Inch Nails, Tron: Ares logra capturar el ojo con sus imágenes y ritmo. Pero en su intento de modernizar la saga, sacrifica profundidad: los dilemas éticos quedan apenas rozados, y los personajes no evolucionan tanto como podrían. Entretenida, sí, pero con la sensación de haber podido ser mucho más. "
+    },
+    {
+        "peliculaId": 9,
+        "autor": "Victor López",
+        "fecha": "2025-10-16",
+        "calificacion": 4,
+        "comentario": "Una experiencia gratificante para los fanáticos de la estética de Tron: efectos de luz, diseño evocador y banda sonora que sobresale: elementos que justifican verla en pantalla grande. Aunque se nota un desequilibrio: lo visual brilla, lo narrativo se queda corto. Aún así, logra lo que promete: ser una aventura sci-fi del espectáculo que, si bien no reinventa, entretiene."
     }
+
 ]

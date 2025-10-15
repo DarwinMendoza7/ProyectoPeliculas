@@ -20,3 +20,30 @@ body {
   display: none !important;
 }
 
+/* Animación fadeIn para las tarjetas de las películas */
+@keyframes fadeInUp {
+  from{
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pelicula-card {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Efecto hover en las tarjetas */
+.pelicula-card{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pelicula-car:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+}
+

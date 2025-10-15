@@ -106,6 +106,19 @@
   },
   {
     "id": 9,
+    "titulo": "Tron: Ares",
+    "generos": ["Ciencia Ficción", "Acción", "Aventura"],
+    "imagen": "Tron-Ares.webp",
+    "sinopsis": "En Tron: Ares, un sofisticado programa digital llamado Ares es enviado desde el mundo digital al mundo real como parte de una peligrosa misión, marcando el primer contacto entre la humanidad y seres creados por inteligencia artificial. A medida que Ares navega por un entorno desconocido, cuestiona su propia naturaleza, su propósito y los límites éticos de la tecnología. En su incursión, debe adaptarse al mundo humano mientras fuerzas poderosas confluyen para controlar un código capaz de otorgar existencia permanente, desatando colisiones tanto físicas como simbólicas entre lo digital y lo humano.",
+    "trailer": "https://www.youtube.com/embed/zvahPW14Qos?si=1qvBFXKyv-Hjw0ZS",
+    "estreno": "2025-10-10",
+    "precios":{
+      "estreno": 10.00,
+      "normal": 7.00
+    }
+  },
+  {
+    "id": 10,
     "titulo": "Avatar 3: Fuego y Cenizas",
     "generos": ["Ciencia Ficción", "Aventura", "Acción", "Drama"],
     "imagen": "avatar-3.jpg",

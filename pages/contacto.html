@@ -5,38 +5,266 @@
   <title>Contacto - CinePlus</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .error-message{
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+    .error-message.show{
+      display: block;
+    }
+    .form-control.is-invalid{
+      border-color: #dc3545;
+    }
+    .form-control.is-valid{
+      border-color: #198754;
+    }
+  </style> 
 </head>
 <body>
-  <div class="container py-5">
-    <h2 class="mb-4">Contáctanos</h2>
-    <form id="form-contacto" novalidate>
-      <div class="mb-3">
-        <label for="nombre" class="form-label">Nombre</label>
-        <input type="text" class="form-control" id="nombre" required>
+  <nav class="navbar navbar-expanded-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="../index.html">CinePlus</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="renta.html">Rentar</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
       </div>
-      <div class="mb-3">
-        <label for="correo" class="form-label">Correo electrónico</label>
-        <input type="email" class="form-control" id="correo" required>
-      </div>
-      <div class="mb-3">
-        <label for="mensaje" class="form-label">Mensaje</label>
-        <textarea class="form-control" id="mensaje" rows="4" required></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary">Enviar</button>
-      <div id="alerta" class="alert alert-success mt-3 d-none">Mensaje enviado con éxito.</div>
-    </form>
-  </div>
+    </div>
+  </nav>
 
-  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-  <script>
-    $('#form-contacto').on('submit', function (e) {
-      e.preventDefault();
-      if (this.checkValidity()) {
-        $('#alerta').removeClass('d-none').hide().fadeIn();
-        setTimeout(() => $('#alerta').fadeOut(), 3000);
-        this.reset();
+  <header class="bg-primary text-white text-center p-4">
+    <h1>Contáctanos</h1>
+    <p class="lead">Estamos aquí para ayudarte</p>
+  </header>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow">
+          <div class="card-body p-4">
+            <h3 class="card-tittle mb-4">Formulario de Contacto</h3>
+
+            <form id="form-contacto" novalidate>
+              <!-- Nombre -->
+               <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre Completo *</label>
+                <input type="text" class="form-control" id="nombre" placeholder="Ej: Juan Pérez">
+                <div class="error-message" id="error-nombre"></div>
+               </div>
+
+               <!-- Email -->
+                <div class="mb-3">
+                  <label for="email" class="form-label">Correo Electrónico *</label>
+                  <input type="email" class="form-control" id="email" placeholder="ejemplo@correo.com">
+                  <div class="error-message" id="error-email"></div>
+                </div>
+
+                <!-- Teléfono -->
+                 <div class="mb-3">
+                  <label for="telefono" class="form-label">Teléfono *</label>
+                  <input type="tel" class="form-control" id="telefono" placeholder="0999999999">
+                  <div class="error-message" id="error-telefono"></div>
+                 </div>
+
+                 <!-- Asunto -->
+                  <div class="mb-3">
+                    <label for="asunto" class="form-label">Asunto *</label>
+                    <select class="form-control" id="asunto">
+                      <option value="">Selecciona un asunto</option>
+                      <option value="consulta">Consulta General</option>
+                      <option value="renta">Renta de Películas</option>
+                      <option value="sugerencia">Sugerencia</option>
+                      <option value="queja">Queja o Reclamo</option>
+                      <option value="otro">Otro</option>
+                    </select>
+                    <div class="error-message" id="error-asunto"></div>
+                  </div>
+
+                  <!-- Mensaje -->
+                   <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje *</label>
+                    <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí (entre 20 y 500 caracteres)"></textarea>
+                    <small class="text-muted">Caracteres: <span id="contador-caracteres">0</span>/50</small>
+                    <div class="error-message" id="error-mensaje"></div>
+                   </div>
+
+                   <!-- Botones -->
+                    <div class="d-grid gap-2">
+                      <button type="submit" class="btn btn-primary btn-lg">Enviar Mensaje</button>
+                      <a href="../index.html" class="btn btn-secondary">Cancelar</a>
+                    </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de confirmación -->
+   <div class="modal fade" id="modalExito" tabindex="-1" aria-labelledby="modalExitoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-tittle" id="modalExitoLabel">✓ Mensaje Enviado</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center py-4">
+          <h4>¡Gracias por contactarnos!</h4>
+          <p class="mb-0">Hemos recibido tu mensaje y te responderemos pronto.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-primary" onclick="window.location.href='../index.html'">Volver al Inicio</button>
+        </div>
+      </div>
+    </div>
+   </div>
+
+   <footer class="bg-dark text-center text-white py-3 mt-5">
+    <small>&copy; 2024 CinePlus. Todos los derechos reservados</small>
+   </footer>
+
+   <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+   <script>
+    $(document).ready(function(){
+      //Contador de caracteres en tiempo real
+      $('#mensaje').on('input', function(){
+        const length = $(this).val().length;
+        $('#contador-caracteres').text(length);
+
+        //Cambiar color según la cantidad
+        if(length < 20){
+          $('#contador-caracteres').removeClass('text-success text-danger').addClass('text-muted');
+        }else if(length >= 20 && length <= 500) {
+          $('#contador-caracteres').removeClass('text-muted text-danger').addClass('text-success');
+        }else{
+          $('#contador-caracteres').removeClass('text-muted text-success').addClass('text-danger');
+        }
+      });
+
+      //Validación del formulario
+      $('#form-contacto').on('submit', function(e){
+        e.preventDefault();
+
+        //Limpiar errores previos
+        $('.error-message').removeClass('show');
+        $('.form-control').removeClass('is-invalid is-valid');
+
+        let isValid = true;
+
+        //Validar nombre
+        const nombre = $('#nombre').val().trim();
+        if(nombre === ''){
+          mostrarError('nombre', 'El nombre es obligatorio');
+          isValid = false;
+        }else if(nombre.length < 3){
+          mostrarError('nombre', 'El nombre debe tener al menos 3 caracteres');
+          isValid = false;
+        }else if(!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(nombre)){
+          mostrarError('nombre', 'El nombre solo debe contener letras');
+          isValid = false;
+        }else{
+          $('#nombre').addClass('is-valid');
+        }
+
+        //Validar email
+        const email = $('#email').val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(email === ''){
+          mostrarError('email', 'El correo electrónico es oblgatorio');
+          isValid = false;
+        }else if(!emailRegex.test(email)){
+          mostrarError('email', 'Ingresa un correo electrónico válido');
+          isValid = false;
+        }else{
+          $('#email').addClass('is-valid');
+        }
+
+        //Validar teléfono
+        const telefono = $('#telefono').val().trim();
+        if(telefono === ''){
+          mostrarError('telefono', 'El teléfono es obligatorio');
+          isValid = false;
+        }else if(!/^[0-9]{10}$/.test(telefono)){
+          mostrarError('telefono', 'El teléfono debe tener exactamente10 dígitos');
+          isValid = false;
+        }else {
+          $('#telefono').addClass('is-valid');
+        }
+
+        //Validar asunto
+        const asunto = $('#asunto').val();
+        if(asunto === ''){
+          mostrarError('asunto', 'Debes seleccionar un asunto');
+          isValid = false;
+        }else{
+          $('#asunto').addClass('is-valid');
+        }
+
+        //Validar mensaje
+        const mensaje = $('#mensaje').val().trim();
+        if(mensaje === ''){
+          mostrarError('mensaje', 'El mensaje es obligatorio');
+          isValid = false;
+        }else if(mensaje.length < 20){
+          mostrarError('mensaje', 'El mensaje debe tener al menos 20 caracteres');
+          isValid = false;
+        }else if(mensaje.length > 50){
+          mostrarError('mensaje', ' El mensaje no puede exceder los 50 caracteres');
+          isValid = false;
+        }else{
+          $('#mensaje').addClass('is-valid');
+        }
+
+        //Si todo es válido, mostrar modal y limpiar formulario
+        if(isValid){
+          const modal = new bootstrap.Modal(document.getElementById('modalExito'));
+          modal.show();
+
+          //Limpiar formulario
+          $('#form-contacto')[0].reset();
+          $('#contador-caracteres').text('0').removeClass('text-success text-danger').addClass('text-muted');
+          $('.form-control').removeClass('is-valid');
+        }else{
+          //Scroll al primer error
+          const firstError = $('.is-invalid').first();
+          if(firstError.length){
+            $('html, body').animate({
+              scrollTop: firstError.offset().top - 100
+            }, 500);
+          }
+        }
+      });
+
+      //Función para mostrar errores
+      function mostrarError(campo, mensaje){
+        $('#' + campo).addClass('is-invalid');
+        $('#error-' + campo).text(mensaje).addClass('show');
       }
+
+      //Validación en tiempo real
+      $('.form-control').on('blur',function(){
+        const id = $(this).attr('id');
+        const value = $(this).val().trim();
+
+        if(value !== ''){
+          //Simular validación del submit solo para este campo
+          $('#form-contacto').trigger('submit');
+          //Prevenir el submit real
+          return false;
+        }
+      });
     });
-  </script>
+   </script>
 </body>
 </html>
