@@ -250,6 +250,34 @@
         "fecha": "2025-10-16",
         "calificacion": 4,
         "comentario": "Una experiencia gratificante para los fanáticos de la estética de Tron: efectos de luz, diseño evocador y banda sonora que sobresale: elementos que justifican verla en pantalla grande. Aunque se nota un desequilibrio: lo visual brilla, lo narrativo se queda corto. Aún así, logra lo que promete: ser una aventura sci-fi del espectáculo que, si bien no reinventa, entretiene."
-    }
+    },
+    {
+        "peliculaId": 10,
+        "autor": "Carolina Méndez",
+        "fecha": "2025-10-17",
+        "calificacion": 5,
+        "comentario": "¡Mucho mejor de lo que esperaba! Me encantó cómo conectaron la historia con la primera película, y los nuevos elementos sobrenaturales son inquietantes. Ethan Hawke no aparece, pero el suspenso se mantiene hasta el final. La atmósfera oscura y el diseño sonoro están muy bien logrados."
+    },
+    {
+        "peliculaId": 10,
+        "autor": "Luis Andrade",
+        "fecha": "2025-10-18",
+        "calificacion": 3,
+        "comentario": "La historia se sintió algo forzada, como si la estuvieran alargando solo por hacer una secuela. Algunos momentos son intensos, pero en general no me atrapó tanto como la primera. Hay partes que se sienten repetitivas y el final fue bastante predecible."
+    },
+    {
+        "peliculaId": 10,
+        "autor": "Valeria Ortiz",
+        "fecha": "2025-10-19",
+        "calificacion": 4,
+        "comentario": "Muy buena secuela. Mantiene el tono oscuro y esa sensación de tensión constante . La actuación de los niños fue sorprendentemente sólida, y las escenas paranormales están bien hechas. No le doy 5 estrellas porque el ritmo cae un poco en la mitad, pero igual la recomiendo." 
+    },
+    {
+        "peliculaId": 10,
+        "autor": "Marco Ruiz",
+        "fecha": "2025-10-20",
+        "calificacion": 2,
+        "comentario": "Me decepcionó. Pensé que iba a ser una secuela intensa, pero me pareció aburrida y poco original. El terror psicológico casi no aparece, y la trama no tiene mucho sentido. Solo rescato la fotografía. Para mí, fue una perdida de tiempo."
 
+    }
 ]

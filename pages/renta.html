@@ -5,12 +5,15 @@
         <title>Rentar Peliculas - CinePlus</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#">CinePlus</a>
+                <a class="navbar-brand" href="../index.html">CinePlus</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -24,39 +27,41 @@
             </div>
         </nav>
 
-        <header class="bg-primary text-white text-center p-4">
-            <h1>Renta de Películass</h1>
-            <p class="lead">Selecciona las películas que deseas rentar</p>
+        <header class="bg-gradient-primary text-white text-center py-5">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-3">Renta de Películas</h1>
+                <p class="lead">Selecciona las películas que deseas rentar</p>
+            </div>
         </header>
 
-        <main class="container py-4">
+        <main class="container py-5 flex-grow-1">
             <div class="row">
                 <div class="col-md-8 mx-auto">
-                    <div class="card shadow">
-                        <div class="card-body">
-                            <h3 class="card-title mb-4">Formulario de Renta</h3>
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-5">
+                            <h3 class="card-title mb-4 fw-bold">Formulario de Renta</h3>
 
                             <form id="form-renta">
                                 <!-- Datos del cliente -->
                                  <div class="mb-4">
-                                    <h5>Datos del cliente</h5>
+                                    <h5 class="fw-semibold">Datos del Cliente</h5>
                                     <div class="mb-3">
-                                        <label for="nombre" class="form-label">Nombre Completo *</label>
-                                        <input type="text" class="form-control" id="nombre" required>
+                                        <label for="nombre" class="form-label fw-semibold">Nombre Completo *</label>
+                                        <input type="text" class="form-control form-control-lg" id="nombre" required>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="email" class="form-label">Email *</label>
-                                        <input type="email" class="form-control" id="email" required>
+                                        <label for="email" class="form-label fw-semibold">Email *</label>
+                                        <input type="email" class="form-control form-control-lg" id="email" required>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="telefono" class="form-label">Teléfono *</label>
-                                        <input type="tel" class="form-control" id="telefono" required>
+                                        <label for="telefono" class="form-label fw-semibold">Teléfono *</label>
+                                        <input type="tel" class="form-control form-control-lg" id="telefono" required>
                                     </div>
                                  </div>
 
                                  <!-- Selección de Películas -->
                                   <div class="mb-4">
-                                    <h5>Selecciona Películas *</h5>
+                                    <h5 class="fw-semibold">Selecciona Películas *</h5>
                                     <div id="lista-peliculas-renta" class="border rounded p-3">
                                         <!-- Las películas se cargarán aquí dinámicamente -->
                                     </div>
@@ -64,21 +69,21 @@
 
                                   <!-- Días de Renta -->
                                    <div class="mb-4">
-                                    <label for="dias" class="form-label">Días de Renta *</label>
-                                    <input type="number" class="form-control" id="dias" min="1" max="30" value="3" required>
+                                    <label for="dias" class="form-label fw-semibold">Días de Renta *</label>
+                                    <input type="number" class="form-control form-control-lg" id="dias" min="1" max="30" value="3" required>
                                     <small class="text-muted">Precio por día: $2.50</small> 
                                    </div>
 
                                    <!-- Forma de Pago -->
                                     <div class="mb-4">
-                                        <h5>Forma de Pago *</h5>
-                                        <div class="form-check">
+                                        <h5 class="fw-semibold">Forma de Pago *</h5>
+                                        <div class="form-check mb-2">
                                             <input class="form-check-input" type="radio" name="pago" id="tarjeta" value="Tarjeta de Crédito/Débito" checked>
                                             <label class="form-check-label" for="tarjeta">
                                                 Tarjeta de Crédito/Débito
                                             </label>
                                         </div>
-                                        <div class="form-check">
+                                        <div class="form-check mb-2">
                                             <input class="form-check-input" type="radio" name="pago" id="paypal" value="PayPal">
                                             <label class="form-check-label" for="paypal">
                                                 PayPal
@@ -95,7 +100,7 @@
                                     <!-- Botones -->
                                      <div class="d-grid gap-2">
                                         <button type="submit" class="btn btn-primary btn-lg">Procesar Renta</button>
-                                        <a href="../index.html" class="btn btn-secondary">Cancelar</a>
+                                        <a href="../index.html" class="btn btn-outline-secondary btn-lg">Cancelar</a>
                                      </div>
                             </form>
                         </div>
@@ -109,30 +114,30 @@
             <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title" id="modalLabel">✓ Renta Confirmada</h5>
+                        <h5 class="modal-title text-white fw-semibold" id="modalLabel">✓ Renta Confirmada</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <h6 class="mb-3">Datos del Cliente:</h6>
+                        <h6 class="mb-3 fw-bold">Datos del Cliente:</h6>
                         <ul class="list-unstyled">
                             <li><strong>Nombre:</strong> <span id="modal-nombre"></span></li>
                             <li><strong>Email:</strong> <span id="modal-email"></span></li>
                             <li><strong>Teléfono:</strong> <span id="modal-telefono"></span></li>
                         </ul>
 
-                        <h6 class="mb-3 mt-4">Películas Rentadas:</h6>
+                        <h6 class="mb-3 mt-4 fw-bold">Películas Rentadas:</h6>
                         <ul id="modal-peliculas" class="list-group mb-3">
                             <!-- Lista de películas se generará aquí -->
                         </ul>
 
-                        <h6 class="mb-3">Detalles de Renta:</h6>
+                        <h6 class="mb-3 fw-bold">Detalles de Renta:</h6>
                         <ul class="list-unstyled">
                             <li><strong>Días de renta:</strong> <span id="modal-dias"></span> días</li>
                             <li><strong>Forma de pago:</strong> <span id="modal-pago"></span></li>
                         </ul>
 
                         <div class="alert alert-info mt-3">
-                            <h5 class="mb-0"><strong>Total a Pagar: $<span id="modal-total"></span></strong></h5>
+                            <h5 class="mb-0 fw-bold"><strong>Total a Pagar: $<span id="modal-total"></span></strong></h5>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -143,8 +148,11 @@
             </div>
          </div>
 
-         <footer class="bg-dark text-center text-white py-3 mt-5">
-            <small>&copy; 2024 CinePlus. Todos los derechos reservados.</small>
+         <footer class="bg-dark text-center text-white py-4 mt-auto">
+            <div class="container">
+                <p class="mb-0">&copy; 2024 CinePlus. Todos los derechos reservados.</p>
+                <small class="text-white-50">Hecho con ❤️ para los amantes del cine</small>
+            </div>
          </footer>
 
          <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
